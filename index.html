@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>메인</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f7f8fa;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+header {
+  background: #fff;
+  padding: 0 40px;
+  height: 80px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+header .name {
+  font-size: 22px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  height: 80px;
+}
+
+header nav {
+  display: flex;
+  gap: 24px;
+  height: 80px;
+}
+
+header nav a {
+  font-size: 16px;
+  padding: 8px 14px;
+  border-radius: 8px;
+
+  display: flex;
+  align-items: center;
+  transition: background 0.2s;
+}
+
+header nav a:hover {
+  background: #f1f5f9;
+}
+
+.hero {
+  height: 50vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.25)),
+    url("pic/background.png") center / cover no-repeat;
+}
+
+.profile-wrap {
+  display: flex;
+  justify-content: center;
+  transform: translateY(-100%);
+}
+
+.profile-card {
+  background: rgba(255, 255, 255, 0.6);
+  width: 70%;
+  max-width: 900px;
+  padding: 30px;
+  border-radius: 24px;
+
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 24px;
+
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+
+}
+
+.profile-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.profile-card img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+}
+
+.profile-card .text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.intro {
+  max-width: 900px;
+  margin: 80px auto;
+  padding: 0 20px;
+}
+
+.intro h2 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.intro p {
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="name">유성현</a>
+  <nav>
+    <a href="hobby.html">취미</a>
+    <a href="profile.html">프로필</a>
+    <a href="contact.html">연락처</a>
+  </nav>
+</header>
+
+<section class="hero"></section>
+
+<section class="profile-wrap">
+  <div class="profile-card" id="profileCard">
+    <img src="pic/student.png" alt="프로필">
+    <div class="text">
+      동의대학교 소프트웨어융합학부<br>
+      25학번 유성현
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <h2>홈페이지 소개</h2>
+  <p>
+    본 웹사이트는 프로그래밍언어입문 수업에서 진행하는 개인 프로젝트로 제작된 홈페이지입니다.
+  </p>
+  <p>
+    HTML과 CSS를 이용하여 웹 페이지의 구조와 디자인을 구현하였으며,
+    JavaScript를 활용하여 화면에 자연스러운 동작 효과를 추가하였습니다.
+  </p>
+  <p>
+    상단 메뉴를 통해 취미, 프로필, 연락처 페이지로 이동할 수 있습니다.
+  </p>
+</section>
+<script>
+  window.addEventListener("load", () => {
+    document.getElementById("profileCard").classList.add("show");
+  });
+</script>
+</body>
+</html>
